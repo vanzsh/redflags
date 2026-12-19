@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "redflags",
+  "description": "The redflags skill: a read-only project audit by a panel of outside experts.",
+  "owner": {
+    "name": "vanzsh",
+    "url": "https://github.com/vanzsh"
+  },
+  "plugins": [
+    {
+      "name": "redflags",
+      "description": "Audits a project as a panel of outside experts and reports numbered red flags with evidence you can check. Read-only.",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}
