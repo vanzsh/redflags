@@ -1,0 +1,17 @@
+name: New persona
+description: Propose an expert the panel should have.
+labels: [persona]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      placeholder: Data privacy engineer
+    validations:
+      required: true
+  - type: textarea
+    id: fits
+    attributes:
+      label: Which projects it fits, and which flags it would catch that no current persona does
+    validations:
+      required: true

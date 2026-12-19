@@ -1,0 +1,23 @@
+name: Bug
+description: The skill did not load, broke its format, or did something it should not.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The prompt you used, what the agent did, and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Agent, version and model
+      placeholder: Claude Code 2.1.346, Opus 5.5, redflags 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installed with
+      options: [Claude Code plugin, skills CLI, By hand]

@@ -1,0 +1,32 @@
+name: Wrong or missed flag
+description: An audit flagged something that is not a problem, or missed one that is.
+labels: [audit-quality]
+body:
+  - type: markdown
+    attributes:
+      value: Do not paste a report of someone else's private code. Describe the case, or reproduce it in a small public repo.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [False flag, Missed flag, Wrong severity, Evidence does not reproduce]
+    validations:
+      required: true
+  - type: input
+    id: persona
+    attributes:
+      label: Persona and flag id
+      placeholder: Security engineer, S3
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what should have happened
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Agent, version and model
+      placeholder: Claude Code 2.1.346, Opus 5.5, redflags 0.1.0
+    validations:
+      required: true
