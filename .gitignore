@@ -1,0 +1,4 @@
+evals/results/
+evals/reports/
+__pycache__/
+.DS_Store

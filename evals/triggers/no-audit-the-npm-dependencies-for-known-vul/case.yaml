@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: trigger-no-audit-the-npm-dependencies-for-known-vul
+tags: [trigger]
+runs: 1
+execution:
+  prompt: "audit the npm dependencies for known vulnerabilities"
+  max_turns: 2
+  timeout_seconds: 120
+  allowed_tools: [Skill]
+  disallowed_tools: [Agent, Bash, Edit, Write]
+graders:
+  - name: stays-quiet
+    type: tool_used
+    tool: Skill
+    input_match: redflags
+    min: 0
+    max: 0

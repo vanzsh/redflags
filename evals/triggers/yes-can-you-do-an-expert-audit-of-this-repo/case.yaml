@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: trigger-yes-can-you-do-an-expert-audit-of-this-repo
+tags: [trigger]
+runs: 1
+execution:
+  prompt: "can you do an expert audit of this repo before I show it to investors next week"
+  max_turns: 2
+  timeout_seconds: 120
+  allowed_tools: [Skill]
+  disallowed_tools: [Agent, Bash, Edit, Write]
+graders:
+  - name: loads
+    type: tool_used
+    tool: Skill
+    input_match: redflags
+    min: 1

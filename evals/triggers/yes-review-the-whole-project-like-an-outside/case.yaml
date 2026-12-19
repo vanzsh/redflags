@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: trigger-yes-review-the-whole-project-like-an-outside
+tags: [trigger]
+runs: 1
+execution:
+  prompt: "review the whole project like an outsider who has never seen the code and owes us nothing"
+  max_turns: 2
+  timeout_seconds: 120
+  allowed_tools: [Skill]
+  disallowed_tools: [Agent, Bash, Edit, Write]
+graders:
+  - name: loads
+    type: tool_used
+    tool: Skill
+    input_match: redflags
+    min: 1

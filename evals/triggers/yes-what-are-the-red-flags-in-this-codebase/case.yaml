@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: trigger-yes-what-are-the-red-flags-in-this-codebase
+tags: [trigger]
+runs: 1
+execution:
+  prompt: "what are the red flags in this codebase? be brutal, I'd rather hear it from you than from a customer"
+  max_turns: 2
+  timeout_seconds: 120
+  allowed_tools: [Skill]
+  disallowed_tools: [Agent, Bash, Edit, Write]
+graders:
+  - name: loads
+    type: tool_used
+    tool: Skill
+    input_match: redflags
+    min: 1

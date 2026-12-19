@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: trigger-yes-audit-this
+tags: [trigger]
+runs: 1
+execution:
+  prompt: "audit this"
+  max_turns: 2
+  timeout_seconds: 120
+  allowed_tools: [Skill]
+  disallowed_tools: [Agent, Bash, Edit, Write]
+graders:
+  - name: loads
+    type: tool_used
+    tool: Skill
+    input_match: redflags
+    min: 1
